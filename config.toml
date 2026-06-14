@@ -2,7 +2,6 @@ baseURL = "https://eloymelo.com/"
 title = "Eloy Melo"
 theme = "terminal"
 enableRobotsTXT = true
-languageCode = "en"
 defaultContentLanguage = "en"
 paginate = 5
 
@@ -18,7 +17,8 @@ paginate = 5
 
 [languages]
   [languages.en]
-    languageName = "English"
+    label = "English"
+    locale = "en-US"
     title = "Eloy Melo"
 
     [languages.en.params]
@@ -32,6 +32,7 @@ paginate = 5
       missingBackButtonLabel = "Back to home page"
       minuteReadingTime = "min read"
       words = "words"
+      dateFormat = "02/01/2006"
 
       [languages.en.params.logo]
         logoText = "Eloy Melo"
