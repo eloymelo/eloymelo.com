@@ -1,0 +1,39 @@
+<style>
+.highlight {
+  position: relative;
+}
+.copy-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  padding: 2px 8px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  font-family: inherit;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.highlight:hover .copy-btn {
+  opacity: 1;
+}
+</style>
+
+<script>
+document.querySelectorAll('.highlight').forEach(block => {
+  const btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'copy';
+  block.appendChild(btn);
+
+  btn.addEventListener('click', () => {
+    const code = block.querySelector('code').innerText;
+    navigator.clipboard.writeText(code).then(() => {
+      btn.textContent = 'copied!';
+      setTimeout(() => btn.textContent = 'copy', 2000);
+    });
+  });
+});
+</script>
