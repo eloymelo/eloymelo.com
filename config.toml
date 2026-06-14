@@ -1,34 +1,42 @@
 baseURL = "https://eloymelo.com/"
 title = "Eloy Melo"
-theme = "PaperMod"
+theme = "terminal"
 enableRobotsTXT = true
 languageCode = "en"
 defaultContentLanguage = "en"
-defaultContentLanguageInSubdir = false
+paginate = 5
 
-[pagination]
-  pagerSize = 10
+[params]
+  contentTypeName = "posts"
+  fullWidthTheme = false
+  centerTheme = true
+  autoCover = true
+  showMenuItems = 5
 
+  [params.twitter]
+    creator = ""
+
+[languages]
   [languages.en]
     languageName = "English"
-    languageCode = "en-US"
-    weight = 2
     title = "Eloy Melo"
-    
+
     [languages.en.params]
-      author = "Eloy Melo"
-      description = "IT Professional transitioning from technical support to full-stack development."
-      mainSections = ["posts"]
-      showReadingTime = true
-      defaultTheme = "auto"
-      ShowShareButtons = false
-      ShowPostNavLinks = true
-      ShowBreadCrumbs = true
-      ShowCodeCopyButtons = true
-      ShowDate = true
-      DisableRelativeTime = true
-      DateFormat = "2 January 2006"
-    
+      subtitle = "IT Professional transitioning from technical support to full-stack development."
+      owner = "Eloy Melo"
+      readMore = "Read more"
+      readOtherPosts = "Read other posts"
+      newerPosts = "Newer posts"
+      olderPosts = "Older posts"
+      missingContentMessage = "Page not found..."
+      missingBackButtonLabel = "Back to home page"
+      minuteReadingTime = "min read"
+      words = "words"
+
+      [languages.en.params.logo]
+        logoText = "Eloy Melo"
+        logoHomeLink = "/"
+
     [[languages.en.menu.main]]
       name = "About"
       url = "/about/"

@@ -1,4 +1,3 @@
 ---
 title: "Tutorials"
-layout: "section"
 ---
