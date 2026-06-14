@@ -3,7 +3,12 @@ title = "Eloy Melo"
 theme = "terminal"
 enableRobotsTXT = true
 defaultContentLanguage = "en"
-paginate = 5
+
+[pagination]
+  pagerSize = 5
+
+[markup.goldmark.renderer]
+  unsafe = true
 
 [params]
   contentTypeName = "posts"
