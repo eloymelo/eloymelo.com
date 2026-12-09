@@ -9,6 +9,7 @@
       <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format site.Params.dateFormat }}</time>
       · {{ .ReadingTime }} min read
       {{ if .Params.portuguese }}· <span class="badge">Em português</span>{{ end }}
+      {{ if .Draft }}· <span class="badge draft" title="Draft: not on the live site">DRAFT</span>{{ end }}
     </p>
     {{ end }}
   </header>
@@ -24,11 +25,13 @@
   {{ end }}
 </article>
 
-{{ if not .Params.hideMeta }}
+{{ $list := .CurrentSection.RegularPages.ByDate.Reverse }}
+{{ $newer := $list.Prev . }}
+{{ $older := $list.Next . }}
+{{ if and (not .Params.hideMeta) (or $newer $older) }}
 <nav class="prev-next" aria-label="More posts">
-  {{ $list := .CurrentSection.RegularPages.ByDate.Reverse }}
-  {{ with $list.Prev . }}<a class="prev" href="{{ .RelPermalink }}"><span>Newer</span>{{ .Title }}</a>{{ end }}
-  {{ with $list.Next . }}<a class="next" href="{{ .RelPermalink }}"><span>Older</span>{{ .Title }}</a>{{ end }}
+  {{ with $newer }}<a class="prev" href="{{ .RelPermalink }}"><span>Newer</span>{{ .Title }}</a>{{ end }}
+  {{ with $older }}<a class="next" href="{{ .RelPermalink }}"><span>Older</span>{{ .Title }}</a>{{ end }}
 </nav>
 {{ end }}
 {{ end }}

@@ -1,5 +1,6 @@
 <li class="post-item">
   <a class="post-link" href="{{ .RelPermalink }}"{{ if .Params.portuguese }} lang="pt-BR"{{ end }}>{{ .Title }}</a>
   {{ if .Params.portuguese }}<span class="badge" title="Written in Portuguese">PT</span>{{ end }}
+  {{ if .Draft }}<span class="badge draft" title="Draft: not on the live site">DRAFT</span>{{ end }}
   <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
 </li>
