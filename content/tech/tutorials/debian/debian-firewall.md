@@ -40,7 +40,7 @@ sudo ufw allow 1714:1764/udp
 
 ### 5. If you want a GUI for the UFW, install the following:
 ```bash
-sudo pacman -S gufw
+sudo apt install gufw
 ```
 ### 6. Done.
 ***
