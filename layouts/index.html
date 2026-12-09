@@ -1,0 +1,30 @@
+{{ define "main" }}
+<section class="intro">
+  <h1>{{ site.Params.author }}</h1>
+  <p class="tagline">{{ site.Params.tagline }}</p>
+  {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+</section>
+
+{{ $writing := where site.RegularPages "Section" "in" site.Params.mainSections }}
+<section class="home-block">
+  <h2 class="block-title"><a href="/writing/">Latest writing</a></h2>
+  {{ if $writing }}
+    <ul class="post-list">
+      {{ range first 10 $writing }}{{ partial "post-item.html" . }}{{ end }}
+    </ul>
+    <p class="more"><a href="/writing/">All writing →</a></p>
+  {{ else }}
+    <p class="empty">The first pieces are on their way.</p>
+  {{ end }}
+</section>
+
+{{ $tech := where site.RegularPages "Section" "tech" }}
+{{ with $tech }}
+<section class="home-block">
+  <h2 class="block-title"><a href="/tech/">From the tech corner</a></h2>
+  <ul class="post-list">
+    {{ range first 3 . }}{{ partial "post-item.html" . }}{{ end }}
+  </ul>
+</section>
+{{ end }}
+{{ end }}

@@ -1,15 +1,16 @@
 ---
-title: "About Me"
+title: "About"
 url: "/about/"
-date: 2025-04-08T01:15:03-03:00
-#layout: "page"
-draft: false
 ---
 
-Hello!
+Hi, I'm Eloy.
 
-Welcome to my space on the web. Here you’ll find information about who I am, what I do, my projects, ideas and so on.
+This is where I write. Mostly about small things I notice in everyday life, the kind of thoughts that show up on a walk or in a queue and disappear if I don't put them down somewhere. I'm an amateur and I'm learning in public, so expect the writing to change as I get better at it.
 
-This site serves as my personal portfolio, blog and learning journal. Soon, you’ll be able to read more about my journey and everything I’ve been learning along the way.
+I'm also working on my first book. When I have ideas or pieces of it worth sharing, they go in the [Book](/book/) section.
 
-Feel free to explore the content.
+Before this site was about writing, it was about tech: Linux, self-hosting, and tutorials for things I figured out the hard way. That part still lives in the [Tech](/tech/) section, and I still add to it.
+
+Most of what I write is in English. Once in a while something will come out in Portuguese, and it will be marked as such.
+
+If you want to say hi, the [contact page](/contact/) has how to reach me.

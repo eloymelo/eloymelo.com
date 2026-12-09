@@ -1,0 +1,30 @@
+{{ define "main" }}
+<header class="page-header">
+  {{ if and .Parent (not .Parent.IsHome) (eq .Kind "section") }}<a class="kicker" href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a>{{ end }}
+  {{ if eq .Kind "term" }}<a class="kicker" href="/tags/">Tags</a>{{ end }}
+  <h1>{{ if eq .Kind "term" }}#{{ end }}{{ .Title }}</h1>
+  {{ with .Params.description }}<p class="subtitle">{{ . }}</p>{{ end }}
+</header>
+
+{{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+
+{{ with .Sections }}
+<ul class="section-list">
+  {{ range . }}
+  <li>
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    {{ with .Params.description }}<p>{{ . }}</p>{{ end }}
+    <span class="count">{{ len .RegularPagesRecursive }} {{ cond (eq (len .RegularPagesRecursive) 1) "guide" "guides" }}</span>
+  </li>
+  {{ end }}
+</ul>
+{{ end }}
+
+{{ $pages := .RegularPages }}
+{{ if eq .Kind "term" }}{{ $pages = .Pages }}{{ end }}
+{{ if $pages }}
+  {{ partial "post-list.html" $pages }}
+{{ else if and (not .Sections) (eq .Kind "section") (not .Content) }}
+  <p class="empty">Nothing here yet.</p>
+{{ end }}
+{{ end }}

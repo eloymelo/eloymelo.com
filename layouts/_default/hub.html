@@ -1,0 +1,27 @@
+{{ define "main" }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  {{ with .Params.description }}<p class="subtitle">{{ . }}</p>{{ end }}
+</header>
+
+{{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+
+{{ range .Sections }}
+<section class="home-block">
+  <h2 class="block-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+  {{ with .Params.description }}<p class="block-desc">{{ . }}</p>{{ end }}
+  {{ if .Sections }}
+    <ul class="section-list compact">
+      {{ range .Sections }}
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span class="count">{{ len .RegularPagesRecursive }}</span></li>
+      {{ end }}
+    </ul>
+  {{ else }}
+    <ul class="post-list">
+      {{ range first 5 .RegularPages }}{{ partial "post-item.html" . }}{{ end }}
+    </ul>
+    {{ if gt (len .RegularPages) 5 }}<p class="more"><a href="{{ .RelPermalink }}">See all →</a></p>{{ end }}
+  {{ end }}
+</section>
+{{ end }}
+{{ end }}

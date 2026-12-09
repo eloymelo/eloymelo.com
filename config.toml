@@ -1,65 +1,53 @@
 baseURL = "https://eloymelo.com/"
 title = "Eloy Melo"
-theme = "terminal"
-enableRobotsTXT = true
+languageCode = "en-US"
 defaultContentLanguage = "en"
+enableRobotsTXT = true
+summaryLength = 40
+capitalizeListTitles = false
 
 [pagination]
-  pagerSize = 5
+  pagerSize = 20
 
 [markup.goldmark.renderer]
   unsafe = true
 
+[markup.highlight]
+  noClasses = false
+  style = "monokai"
+
+[taxonomies]
+  tag = "tags"
+
 [params]
-  contentTypeName = "posts"
-  fullWidthTheme = false
-  centerTheme = true
-  autoCover = true
-  showMenuItems = 5
+  author = "Eloy Melo"
+  description = "Essays and notes on small things I notice in everyday life, plus a corner for tech."
+  # Short line shown under your name on the home page.
+  tagline = "I write about the small things I notice. Sometimes about tech, too."
+  dateFormat = "January 2, 2006"
+  # The sections whose posts show up as "latest" on the home page.
+  mainSections = ["writing", "book"]
 
-  [params.twitter]
-    creator = ""
+[menus]
+  [[menus.main]]
+    name = "Writing"
+    url = "/writing/"
+    weight = 1
+  [[menus.main]]
+    name = "Book"
+    url = "/book/"
+    weight = 2
+  [[menus.main]]
+    name = "Tech"
+    url = "/tech/"
+    weight = 3
+  [[menus.main]]
+    name = "About"
+    url = "/about/"
+    weight = 4
 
-[languages]
-  [languages.en]
-    label = "English"
-    locale = "en-US"
-    title = "Eloy Melo"
-
-    [languages.en.params]
-      subtitle = "IT Professional transitioning from technical support to full-stack development."
-      owner = "Eloy Melo"
-      readMore = "Read more"
-      readOtherPosts = "Read other posts"
-      newerPosts = "Newer posts"
-      olderPosts = "Older posts"
-      missingContentMessage = "Page not found..."
-      missingBackButtonLabel = "Back to home page"
-      minuteReadingTime = "min read"
-      words = "words"
-      dateFormat = "02/01/2006"
-
-      [languages.en.params.logo]
-        logoText = "Eloy Melo"
-        logoHomeLink = "/"
-
-    [[languages.en.menu.main]]
-      name = "About"
-      url = "/about/"
-      weight = 1
-    [[languages.en.menu.main]]
-      name = "Posts"
-      url = "/posts/"
-      weight = 2
-    [[languages.en.menu.main]]
-      name = "Projects"
-      url = "/projects/"
-      weight = 3
-    [[languages.en.menu.main]]
-      name = "Tutorials"
-      url = "/tutorials/"
-      weight = 4
-    [[languages.en.menu.main]]
-      name = "Contact"
-      url = "/contact/"
-      weight = 5
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML", "RSS"]
+  taxonomy = ["HTML"]
+  term = ["HTML"]

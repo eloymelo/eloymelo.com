@@ -1,0 +1,9 @@
+{{/* Takes a list of pages and prints them grouped by year. */}}
+{{ range .GroupByDate "2006" }}
+  <section class="year">
+    <h2 class="year-label">{{ .Key }}</h2>
+    <ul class="post-list">
+      {{ range .Pages }}{{ partial "post-item.html" . }}{{ end }}
+    </ul>
+  </section>
+{{ end }}
