@@ -1,0 +1,33 @@
+{{- /*
+  Photos next to a post (page bundle) are rotated the right way, resized,
+  and re-saved without their hidden data (camera info, GPS location).
+  Add a caption with a title:  ![What the photo shows](photo.jpg "Caption")
+*/ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $alt := .PlainText -}}
+{{- $caption := .Title -}}
+{{- $img := "" -}}
+{{- if not $u.IsAbs -}}
+  {{- with .Page.Resources.Get $u.Path -}}{{- $img = . -}}{{- end -}}
+{{- end -}}
+{{- $tag := "" -}}
+{{- if and $img (in (slice "jpeg" "png" "webp") $img.MediaType.SubType) -}}
+  {{- $img = $img.Filter images.AutoOrient -}}
+  {{- $w := cond (gt $img.Width 1600) 1600 $img.Width -}}
+  {{- $large := $img.Resize (printf "%dx q82" $w) -}}
+  {{- $srcset := printf "%s %dw" $large.RelPermalink $large.Width -}}
+  {{- if gt $large.Width 800 -}}
+    {{- $small := $img.Resize "800x q80" -}}
+    {{- $srcset = printf "%s 800w, %s" $small.RelPermalink $srcset -}}
+  {{- end -}}
+  {{- $tag = printf `<img src="%s" srcset="%s" sizes="(max-width: 42rem) 100vw, 40rem" width="%d" height="%d" alt="%s" loading="lazy" decoding="async">` $large.RelPermalink $srcset $large.Width $large.Height $alt -}}
+{{- else -}}
+  {{- $src := .Destination -}}
+  {{- with $img }}{{ $src = .RelPermalink }}{{ end -}}
+  {{- $tag = printf `<img src="%s" alt="%s" loading="lazy">` $src $alt -}}
+{{- end -}}
+{{- if .IsBlock -}}
+<figure>{{ $tag | safeHTML }}{{ with $caption }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>
+{{- else -}}
+{{ $tag | safeHTML }}
+{{- end -}}

@@ -33,7 +33,7 @@ pandoc chapter-one.odt -t commonmark --wrap=none -o chapter-one.md
 - `-t commonmark` produces the kind of Markdown this site uses.
 - `--wrap=none` keeps each paragraph on one line, which is easier to edit.
 
-Then open `chapter-one.md`, copy the part you want to share, and paste it into a new post in `content/book/`.
+Then open `chapter-one.md`, copy the part you want to share, and paste it into a new post in `content/books/`.
 
 **Check after converting:**
 

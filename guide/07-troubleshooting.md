@@ -10,7 +10,7 @@ Check these in order:
 
 1. **Is it still a draft?** `draft: true` posts only show with `hugo server -D`, never on the live site.
 2. **Is the date in the future?** Future-dated posts are hidden. Fix the date, or wait for a rebuild after that time.
-3. **Is it in the right folder?** Only `content/writing/` and `content/book/` appear on the home page. Tech posts go under "Tech".
+3. **Is it in the right folder?** Only `content/blog/` and `content/books/` appear on the home page. Tech posts go under "Tech".
 4. **Is the front matter broken?** Look at the terminal where `hugo server` is running. If there's an error, it usually names the file and the line. Common causes: a missing quote in the title, or one of the two `---` lines missing.
 
 ## It works on my computer but not on the live site
@@ -32,11 +32,12 @@ You need an **empty line** between paragraphs. One line break isn't enough.
 
 You put `---` directly under a line of text. Add an empty line above `---`, or use `***` for scene breaks.
 
-## The image doesn't appear
+## The photo doesn't appear
 
-1. **Check the path.** Images in `static/images/` are written as `/images/name.jpg`, with `/` at the start and no `static`.
-2. **Check upper/lower case.** `Photo.jpg` is not `photo.jpg` on the live site.
-3. **Did you commit the image?** `git add -A` includes it. Check `git status`.
+1. **Is the post a folder?** For `![...](rain.jpg)` to work, the post must be `content/blog/my-post/index.md` with `rain.jpg` in the same folder.
+2. **Check the file name, including upper/lower case.** `Rain.JPG` is not `rain.jpg`.
+3. **Is it a HEIC file?** The site can only process JPG, PNG and WebP. Convert it to JPG.
+4. **Did you commit the photo?** `git add -A` includes it. Check `git status`.
 
 ## Git says something scary
 

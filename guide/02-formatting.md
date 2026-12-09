@@ -116,7 +116,7 @@ and the bus never came.
 
 ```markdown
 [a link to another site](https://example.com)
-[a link to one of my posts](/writing/the-bus-stop/)
+[a link to one of my posts](/blog/the-bus-stop/)
 ```
 
 For links to your own posts, start with `/` and leave out `eloymelo.com`. That way they also work in the local preview.

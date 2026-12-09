@@ -9,14 +9,15 @@ weight: 1
 Open a terminal in `~/projects/eloymelo.com` and run one of these:
 
 ```bash
-hugo new content writing/the-bus-stop.md       # an essay or note
-hugo new content book/chapter-one-excerpt.md   # something from the book
+hugo new content blog/the-bus-stop.md       # a blog post
+hugo new content books/chapter-one-excerpt.md   # something from a book
 hugo new content tech/posts/my-new-setup.md    # a tech post
 ```
 
-- The **file name becomes the URL**: `writing/the-bus-stop.md` becomes `eloymelo.com/writing/the-bus-stop/`.
+- The **file name becomes the URL**: `blog/the-bus-stop.md` becomes `eloymelo.com/blog/the-bus-stop/`.
 - Use lowercase words joined by dashes. No spaces, no accents (`fila-do-pao.md`, not `fila do pão.md`).
 - The title is made from the file name. You can change it inside the file.
+- **Post with photos?** Create it as a folder instead: `hugo new content blog/washing-the-bike/index.md`. See "Adding photos".
 
 ## 2. Write
 
@@ -72,5 +73,5 @@ Edit the file, save, then `git add -A`, `git commit`, `git push` again. Same as 
 If you rename the file, the old link stops working. To keep old links working, add the old address to the front matter:
 
 ```yaml
-aliases: ["/writing/old-name/"]
+aliases: ["/blog/old-name/"]
 ```

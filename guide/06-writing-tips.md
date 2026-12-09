@@ -9,7 +9,7 @@ These are starting points, not rules. Keep the ones that work for you and delete
 ## Capturing ideas
 
 - **Write the idea down the moment you notice it**, even as one line. Observations fade fast. A notes app on your phone works.
-- **Use drafts as your inbox.** When an idea feels like a post, create the file right away (`hugo new content writing/...`) with one or two lines in it. Drafts never get published, so nothing is lost by starting many.
+- **Use drafts as your inbox.** When an idea feels like a post, create the file right away (`hugo new content blog/...`) with one or two lines in it. Drafts never get published, so nothing is lost by starting many.
 
 ## Writing the first version
 

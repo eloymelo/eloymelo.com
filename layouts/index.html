@@ -4,14 +4,14 @@
   {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
 </section>
 
-{{ $writing := where site.RegularPages "Section" "in" site.Params.mainSections }}
+{{ $posts := where site.RegularPages "Section" "in" site.Params.mainSections }}
 <section class="home-block">
-  <h2 class="block-title"><a href="/writing/">Latest writing</a></h2>
-  {{ if $writing }}
+  <h2 class="block-title"><a href="/blog/">Latest posts</a></h2>
+  {{ if $posts }}
     <ul class="post-list">
-      {{ range first 10 $writing }}{{ partial "post-item.html" . }}{{ end }}
+      {{ range first 10 $posts }}{{ partial "post-item.html" . }}{{ end }}
     </ul>
-    <p class="more"><a href="/writing/">All writing →</a></p>
+    <p class="more"><a href="/blog/">All posts →</a></p>
   {{ else }}
     <p class="empty">The first pieces are on their way.</p>
   {{ end }}

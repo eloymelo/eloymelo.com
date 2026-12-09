@@ -16,20 +16,21 @@ The `guide/` folder holds a how-to guide for writing on this site. It only appea
 
 | Folder              | URL                | What goes there                             |
 |---------------------|--------------------|---------------------------------------------|
-| `content/writing/`  | `/writing/`        | Essays and notes about everyday life        |
-| `content/book/`     | `/book/`           | Ideas, excerpts and notes from my book      |
+| `content/blog/`     | `/blog/`           | Blog posts: ideas, moments, things I notice |
+| `content/books/`    | `/books/`          | Ideas, excerpts and notes from my books     |
 | `content/tech/posts/`     | `/tech/posts/`     | Tech write-ups                        |
 | `content/tech/tutorials/` | `/tech/tutorials/` | Step-by-step guides                   |
 | `content/tech/projects/`  | `/tech/projects/`  | Things I've built                     |
 
-Writing and Book posts appear on the home page and in the RSS feed. Tech posts appear in their own section, with the 3 latest also shown on the home page.
+Blog and Books posts appear on the home page (with a 2–3 line preview) and in the RSS feed. Tech posts appear in their own section, with the 3 latest also shown on the home page.
 
 ## Writing a new post
 
 ```bash
-hugo new content writing/the-bus-stop.md      # an essay
-hugo new content book/chapter-one-excerpt.md  # something from the book
-hugo new content tech/posts/my-new-setup.md   # a tech post
+hugo new content blog/the-bus-stop.md             # a blog post
+hugo new content blog/washing-the-bike/index.md   # a blog post with photos
+hugo new content books/chapter-one-excerpt.md     # something from a book
+hugo new content tech/posts/my-new-setup.md       # a tech post
 ```
 
 The file name becomes the URL, so use lowercase words joined by dashes.
@@ -62,17 +63,21 @@ tags: ["walking", "city"]
 
 ***            (on its own line = scene break)
 
-![Description of the image](/images/photo.jpg)
+![What the photo shows](rain.jpg "Optional caption")
 ```
 
-Put images in `static/images/`.
+### Photos
+
+Make the post a folder (`content/blog/my-post/index.md`) and put the photo next to `index.md`. When the site builds, photos are rotated the right way, resized (1600 and 800 px wide) and re-saved without their hidden data (including GPS location). Only those copies are published, never the original. The template is `layouts/_default/_markup/render-image.html`.
+
+The original photo is still in this repo, which is public, so remove its location before adding it (see the private guide).
 
 ## How I write: LibreOffice → Markdown → Git
 
 I write first in LibreOffice Writer. When a piece is ready to share, I move it into the site in one of two ways:
 
 - **Copy and paste** the text into a `.md` file in VS Code, or
-- **Save it as a `.md` file** and move it into the right folder (`content/writing/` or `content/book/`).
+- **Save it as a `.md` file** and move it into the right folder (`content/blog/` or `content/books/`).
 
 Then I add the front matter at the top (title, date, `draft`), preview with `hugo server -D`, and publish with `git push`.
 

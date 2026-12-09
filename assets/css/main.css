@@ -207,3 +207,12 @@ pre { background: #272822; color: #f8f8f2; padding: 1rem; border-radius: 4px; ov
 
 /* ---------- Draft label (drafts only exist with hugo server -D) ---------- */
 .badge.draft { color: var(--accent); border-color: var(--accent); }
+
+/* ---------- Post previews (Blog and Books lists) ---------- */
+.post-text { min-width: 0; }
+.post-item.with-summary { padding: .7rem 0; }
+.post-summary {
+  margin: .15rem 0 0; font-size: 1rem; line-height: 1.5; color: var(--muted);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.post-text .badge { margin-left: .4rem; vertical-align: .1em; }

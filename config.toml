@@ -12,6 +12,10 @@ capitalizeListTitles = false
 [markup.goldmark.renderer]
   unsafe = true
 
+# Lets a photo on its own line become a <figure> (with an optional caption).
+[markup.goldmark.parser]
+  wrapStandAloneImageWithinParagraph = false
+
 [markup.highlight]
   noClasses = false
   style = "monokai"
@@ -26,16 +30,16 @@ capitalizeListTitles = false
   tagline = "I write about the small things I notice. Sometimes about tech, too."
   dateFormat = "January 2, 2006"
   # The sections whose posts show up as "latest" on the home page.
-  mainSections = ["writing", "book"]
+  mainSections = ["blog", "books"]
 
 [menus]
   [[menus.main]]
-    name = "Writing"
-    url = "/writing/"
+    name = "Blog"
+    url = "/blog/"
     weight = 1
   [[menus.main]]
-    name = "Book"
-    url = "/book/"
+    name = "Books"
+    url = "/books/"
     weight = 2
   [[menus.main]]
     name = "Tech"
