@@ -94,8 +94,11 @@ h1 { font-size: 2.1rem; margin: 0 0 .5rem; }
 }
 
 /* ---------- Home ---------- */
-.intro h1 { font-size: 2.4rem; }
-.tagline { font-size: 1.25rem; font-style: italic; color: var(--muted); margin-top: 0; }
+.intro .tagline {
+  font-size: 1.85rem; font-weight: 400; font-style: italic;
+  line-height: 1.35; letter-spacing: -0.005em;
+  color: var(--text); margin: 0; max-width: 32rem;
+}
 .home-block { margin-top: 3.5rem; }
 .block-title {
   font-family: var(--sans); font-size: .78rem; font-weight: 600;
@@ -175,7 +178,8 @@ pre { background: #272822; color: #f8f8f2; padding: 1rem; border-radius: 4px; ov
 /* ---------- Small screens ---------- */
 @media (max-width: 34rem) {
   body { font-size: 1.0625rem; }
-  h1, .intro h1 { font-size: 1.75rem; }
+  h1 { font-size: 1.75rem; }
+  .intro .tagline { font-size: 1.5rem; }
   .site-header { padding-bottom: 2rem; }
   .post-item { flex-wrap: wrap; gap: 0 .5rem; }
   .post-item time { margin-left: 0; padding-left: 0; width: 100%; }

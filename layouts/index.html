@@ -1,7 +1,6 @@
 {{ define "main" }}
 <section class="intro">
-  <h1>{{ site.Params.author }}</h1>
-  <p class="tagline">{{ site.Params.tagline }}</p>
+  <h1 class="tagline">{{ site.Params.tagline }}</h1>
   {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
 </section>
 
