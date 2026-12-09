@@ -1,0 +1,16 @@
+{{ define "main" }}
+<p class="private-note">Private guide · only visible on your computer with <code>hugo server</code></p>
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  {{ with .Params.description }}<p class="subtitle">{{ . }}</p>{{ end }}
+</header>
+{{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+<ol class="guide-list">
+  {{ range .RegularPages.ByWeight }}
+  <li>
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    {{ with .Params.description }}<p>{{ . }}</p>{{ end }}
+  </li>
+  {{ end }}
+</ol>
+{{ end }}

@@ -180,3 +180,16 @@ pre { background: #272822; color: #f8f8f2; padding: 1rem; border-radius: 4px; ov
   .post-item { flex-wrap: wrap; gap: 0 .5rem; }
   .post-item time { margin-left: 0; padding-left: 0; width: 100%; }
 }
+
+/* ---------- Private guide (local only) ---------- */
+.private-note {
+  font-family: var(--sans); font-size: .8rem; color: var(--muted);
+  border: 1px dashed var(--line); border-radius: 4px; padding: .4rem .75rem; margin: 0 0 2rem;
+}
+.guide-list { padding-left: 1.4rem; }
+.guide-list li { margin: 0 0 1rem; }
+.guide-list p { margin: .1rem 0 0; color: var(--muted); font-size: 1rem; }
+.toc { font-family: var(--sans); font-size: .9rem; margin: 0 0 2.5rem; padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: 4px; }
+.toc ul { margin: 0; padding-left: 1.1rem; }
+.toc li { margin: .2rem 0; }
+.example { border-left: 3px solid var(--line); padding: .25rem 0 .25rem 1.25rem; margin: 0 0 2rem; }

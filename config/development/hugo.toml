@@ -1,0 +1,11 @@
+# This file is only used by `hugo server` on your computer (the "development"
+# environment). Cloudflare runs plain `hugo`, which is "production", so this
+# file is ignored there and the private guide is never published.
+
+[[module.mounts]]
+  source = "content"
+  target = "content"
+
+[[module.mounts]]
+  source = "guide"
+  target = "content/guide"

@@ -2,6 +2,10 @@
 
 My personal site, built with [Hugo](https://gohugo.io). No theme to install: the design lives in `layouts/` and `assets/css/main.css`.
 
+## Private writing guide
+
+The `guide/` folder holds a how-to guide for writing on this site. It only appears when you run `hugo server` (as **Guide** in the menu). Cloudflare runs plain `hugo`, which never builds it. The setting that makes this work is in `config/development/hugo.toml`.
+
 ## Sections
 
 | Folder              | URL                | What goes there                             |

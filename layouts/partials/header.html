@@ -6,5 +6,6 @@
       {{ $active := or ($current.IsMenuCurrent "main" .) (hasPrefix $current.RelPermalink .URL) }}
       <a href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
     {{ end }}
+    {{ if hugo.IsServer }}<a href="/guide/" class="guide-link">Guide</a>{{ end }}
   </nav>
 </header>
